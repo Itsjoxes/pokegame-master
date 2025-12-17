@@ -1,0 +1,112 @@
+openapi: 3.0.3
+info:
+  title: PokéGame API
+  version: "0.1"
+  description: API usada por el frontend PokéGame
+servers:
+  - url: https://pokedex-app-omb3.onrender.com
+paths:
+  /auth/login:
+    post:
+      summary: Iniciar sesión y obtener token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required: [username, password]
+      responses:
+        '200':
+          description: Login exitoso
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  username:
+                    type: string
+        '401':
+          description: Credenciales inválidas
+  /usuarios/{username}/pokemons:
+    get:
+      summary: Obtener pokemons del usuario
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lista de pokemons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PokemonStored'
+        '401':
+          description: No autorizado
+        '403':
+          description: Prohibido
+    post:
+      summary: Guardar pokemon capturado
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PokemonCreate'
+      responses:
+        '201':
+          description: Guardado
+        '400':
+          description: Petición inválida
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    PokemonCreate:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        urlImagen:
+          type: string
+      required: [id, nombre]
+    PokemonStored:
+      type: object
+      properties:
+        id:
+          type: string
+        originalId:
+          type: integer
+        currentId:
+          type: integer
+        nombre:
+          type: string
+        urlImagen:
+          type: string
+        level:
+          type: integer
+        xp:
+          type: integer
+        inTeam:
+          type: boolean

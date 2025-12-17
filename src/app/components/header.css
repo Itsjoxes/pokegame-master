@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&display=swap');
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px 0;
+
+  color: var(--pk-white);
+  background-color: var(--pk-red);
+  border-bottom: var(--pk-border-width) solid var(--pk-dark);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+img {
+  width: 140px;
+  height: auto;
+  filter: drop-shadow(0 2px 0px rgba(0, 0, 0, 0.2));
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav a {
+  background-color: var(--pk-yellow);
+  color: var(--pk-dark);
+  text-decoration: none;
+  padding: 10px 20px;
+  border: 2px solid var(--pk-dark);
+  border-radius: 8px;
+  font-family: 'Bangers', sans-serif;
+  /* Keeping the comic font for nav */
+  font-size: 22px;
+  letter-spacing: 1px;
+  display: inline-block;
+  transition: all 0.2s ease;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+}
+
+nav a:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+  filter: brightness(1.1);
+}
+
+nav a:active {
+  transform: translateY(2px);
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* small responsiveness */
+@media (max-width: 640px) {
+  nav a {
+    font-size: 18px;
+    padding: 8px 16px;
+  }
+
+  img {
+    width: 120px;
+  }
+}

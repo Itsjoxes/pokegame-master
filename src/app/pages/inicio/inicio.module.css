@@ -1,0 +1,239 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.heroSection {
+  text-align: center;
+  margin-bottom: 60px;
+  padding: 60px 20px;
+  background-color: var(--pk-red);
+  background-image:
+    radial-gradient(circle at 10px 10px, rgba(255, 255, 255, 0.2) 2px, transparent 2px);
+  background-size: 20px 20px;
+  border: var(--pk-border-width) solid var(--pk-border-color);
+  border-radius: var(--pk-radius);
+  color: var(--pk-white);
+  box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative pokeball-like circle */
+.heroSection::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -50px;
+  transform: translateY(-50%);
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border: 20px solid rgba(255, 255, 255, 0.1);
+}
+
+.heroSection h1 {
+  font-size: 56px;
+  margin: 0;
+  margin-bottom: 15px;
+  color: var(--pk-white);
+  text-shadow: 4px 4px 0px var(--pk-dark);
+}
+
+.subtitle {
+  font-size: 20px;
+  margin: 0;
+  font-weight: 500;
+  opacity: 1;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.2);
+}
+
+.contextSection {
+  margin-bottom: 60px;
+}
+
+.contextSection h2 {
+  font-size: 42px;
+  color: var(--pk-dark);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.contextSection p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--pk-dark);
+  margin-bottom: 30px;
+  text-align: center;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.feature {
+  padding: 30px;
+  background: var(--pk-white);
+  border: var(--pk-border-width) solid var(--pk-border-color);
+  border-radius: var(--pk-radius);
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+}
+
+.feature h3 {
+  margin: 0 0 15px 0;
+  color: var(--pk-blue);
+  font-size: 22px;
+}
+
+.feature p {
+  margin: 0;
+  color: #555;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.referralSection {
+  margin-bottom: 60px;
+  padding: 40px;
+  background: var(--pk-white);
+  border: var(--pk-border-width) solid var(--pk-border-color);
+  border-radius: var(--pk-radius);
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.referralSection h2 {
+  font-size: 36px;
+  color: var(--pk-dark);
+  margin: 0 0 15px 0;
+}
+
+.referralSection>p {
+  color: #555;
+  font-size: 18px;
+  margin: 0 0 30px 0;
+}
+
+.referralLinks {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.referralBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  background: var(--pk-white);
+  border: 3px solid var(--pk-blue);
+  border-radius: 50px;
+  color: var(--pk-blue);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #aab1e6;
+}
+
+.referralBtn:hover {
+  background: var(--pk-blue);
+  color: var(--pk-white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #2a3693;
+}
+
+.referralBtn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #2a3693;
+}
+
+.ctaSection {
+  text-align: center;
+  padding: 60px 40px;
+  background: var(--pk-yellow);
+  border: var(--pk-border-width) solid var(--pk-border-color);
+  border-radius: var(--pk-radius);
+  color: var(--pk-dark);
+  box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.15);
+}
+
+.ctaSection h2 {
+  font-size: 48px;
+  margin: 0 0 15px 0;
+  color: var(--pk-blue);
+  text-shadow: 2px 2px 0px var(--pk-white);
+}
+
+.ctaSection>p {
+  font-size: 18px;
+  margin: 0 0 40px 0;
+  font-weight: 600;
+  color: var(--pk-dark);
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.primaryBtn {
+  composes: pk-btn-primary from global;
+  font-size: 18px;
+  padding: 16px 36px;
+}
+
+.secondaryBtn {
+  composes: pk-btn-secondary from global;
+  font-size: 18px;
+  padding: 16px 36px;
+}
+
+.primaryBtn:hover,
+.secondaryBtn:hover {
+  filter: brightness(1.1);
+}
+
+@media (max-width: 768px) {
+  .heroSection h1 {
+    font-size: 36px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+  }
+
+  .contextSection h2,
+  .referralSection h2,
+  .ctaSection h2 {
+    font-size: 28px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    width: 100%;
+    text-align: center;
+  }
+}

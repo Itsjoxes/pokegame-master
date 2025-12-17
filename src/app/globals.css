@@ -1,0 +1,147 @@
+:root {
+    /* Pokemon Brand Colors */
+    --pk-red: #EE1515;
+    --pk-red-dark: #cc0000;
+    --pk-blue: #3B4CCA;
+    --pk-yellow: #FFDE00;
+    --pk-yellow-dark: #b3a125;
+    --pk-dark: #222224;
+    --pk-gray: #f0f0f0;
+    --pk-white: #ffffff;
+
+    /* UI Variables */
+    --pk-bg: var(--pk-gray);
+    --pk-text: var(--pk-dark);
+    --pk-border-color: var(--pk-dark);
+    --pk-border-width: 4px;
+    --pk-radius: 12px;
+
+    /* Font Stacks */
+    --font-game: 'Verdana', 'Geneva', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--pk-bg);
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--pk-text);
+    font-family: var(--font-game);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Base Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin-top: 0;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--pk-dark);
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Utility Classes for Game UI */
+
+/* A generic "Card" container found in Pokedex interfaces */
+.pk-card {
+    background: var(--pk-white);
+    border: var(--pk-border-width) solid var(--pk-border-color);
+    border-radius: var(--pk-radius);
+    padding: 1.5rem;
+    box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s;
+}
+
+.pk-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Primary Action Button (e.g. "Catch", "Go") */
+.pk-btn-primary {
+    display: inline-block;
+    background-color: var(--pk-red);
+    color: var(--pk-white);
+    border: var(--pk-border-width) solid var(--pk-border-color);
+    border-radius: 50px;
+    /* Pill shape often used in UI */
+    padding: 12px 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--pk-red-dark), 0 5px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.1s;
+}
+
+.pk-btn-primary:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--pk-red-dark);
+}
+
+/* Secondary Button */
+.pk-btn-secondary {
+    display: inline-block;
+    background-color: var(--pk-blue);
+    color: var(--pk-white);
+    border: var(--pk-border-width) solid var(--pk-border-color);
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #2a3693, 0 5px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.1s;
+}
+
+.pk-btn-secondary:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #2a3693;
+}
+
+/* Badge/Tag */
+.pk-badge {
+    background: var(--pk-yellow);
+    color: var(--pk-dark);
+    border: 2px solid var(--pk-dark);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Input Styles */
+input,
+select,
+textarea {
+    background: var(--pk-white);
+    border: 2px solid var(--pk-border-color);
+    border-radius: 8px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--pk-blue);
+    box-shadow: 0 0 0 2px rgba(59, 76, 202, 0.3);
+}
